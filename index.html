@@ -1,402 +1,566 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fotocopy Pratama - Digital Printing & Copy Center</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fotocopy Pratama - Layanan Fotocopy & Percetakan Modern </title>
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
-      rel="stylesheet"
-    />
-
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-      /* Animasi Printer Joget */
-      @keyframes dance {
-        0%, 100% {
-          transform: translateY(0) rotate(0deg) scale(1);
+        /* Custom subtle animations and scrollbar */
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
-        25% {
-          transform: translateY(-8px) rotate(-6deg) scale(1.05);
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
         }
-        50% {
-          transform: translateY(0) rotate(0deg) scale(1);
+        .animate-pulse-soft {
+            animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
         }
-        75% {
-          transform: translateY(-8px) rotate(6deg) scale(1.05);
+        @keyframes eq-bar {
+            0%, 100% { height: 20%; }
+            50% { height: 100%; }
         }
-      }
+        .eq-playing .bar-1 { animation: eq-bar 0.8s ease-in-out infinite; }
+        .eq-playing .bar-2 { animation: eq-bar 0.6s ease-in-out infinite 0.2s; }
+        .eq-playing .bar-3 { animation: eq-bar 0.9s ease-in-out infinite 0.4s; }
 
-      .animate-dance {
-        animation: dance 0.9s infinite ease-in-out;
-      }
-
-      /* Animasi Awan Melayang */
-      @keyframes floatCloud {
-        0% {
-          transform: translateX(-20px);
+        /* Animasi Awan Bergerak */
+        @keyframes float-cloud {
+            0% { transform: translateX(-18px); opacity: 0.55; }
+            50% { transform: translateX(28px); opacity: 0.9; }
+            100% { transform: translateX(-18px); opacity: 0.55; }
         }
-        50% {
-          transform: translateX(30px);
+        @keyframes float-cloud-slow {
+            0% { transform: translateX(24px); opacity: 0.4; }
+            50% { transform: translateX(-24px); opacity: 0.75; }
+            100% { transform: translateX(24px); opacity: 0.4; }
         }
-        100% {
-          transform: translateX(-20px);
+        .animate-cloud-fast {
+            animation: float-cloud 7s ease-in-out infinite;
         }
-      }
+        .animate-cloud-slow {
+            animation: float-cloud-slow 11s ease-in-out infinite;
+        }
 
-      .animate-cloud-slow {
-        animation: floatCloud 8s infinite ease-in-out;
-      }
+        /* Animasi Printer Joget */
+        @keyframes dance {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            25% {
+                transform: translateY(-8px) rotate(-6deg) scale(1.05);
+            }
+            50% {
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            75% {
+                transform: translateY(-8px) rotate(6deg) scale(1.05);
+            }
+        }
 
-      .animate-cloud-fast {
-        animation: floatCloud 5s infinite ease-in-out reverse;
-      }
-    </style>
-  </head>
-  <body
-    class="bg-slate-50 text-slate-800 font-sans selection:bg-blue-500 selection:text-white relative"
-  >
-    <!-- Navbar -->
-    <nav
-      class="sticky top-0 z-50 bg-white/80 backdrop-blur-md shadow-sm border-b border-slate-100 transition-all duration-300"
-    >
-      <div
-        class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center"
-      >
-        <div class="flex items-center gap-3 group cursor-pointer">
-          <!-- Logo -->
-          <div
-            class="w-10 h-10 rounded-lg overflow-hidden transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3 flex items-center justify-center bg-white shadow-sm border border-slate-200"
-          >
-            <img
-              src="Image 2026-09-20 at 23.35.32.jpeg"
-              alt="Logo Fotocopy Pratama"
-              class="w-full h-full object-cover"
-            />
-          </div>
-          <span
-            class="text-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent transition-opacity duration-300"
-            >Fotocopy Pratama</span
-          >
-        </div>
-        <div
-          class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600"
-        >
-          <a
-            href="#hero"
-            class="hover:text-blue-600 transition-colors duration-200 hover:scale-105 transform"
-            >Beranda</a
-          >
-          <a
-            href="#sejarah"
-            class="hover:text-blue-600 transition-colors duration-200 hover:scale-105 transform"
-            >Sejarah</a
-          >
-          <a
-            href="#gambar"
-            class="hover:text-blue-600 transition-colors duration-200 hover:scale-105 transform"
-            >Picture Company</a
-          >
-          <a
-            href="#fotocopy"
-            class="hover:text-blue-600 transition-colors duration-200 hover:scale-105 transform"
-            >Fotocopy</a
-          >
-          <a 
-            href="#layanan"
-            class="hover:text-blue-600 transition-colors duration-200 hover:scale-105 transform"
-            >Layanan</a
-          >
-          <a
-            href="#transaksi"
-            class="hover:text-blue-600 transition-colors duration-200 hover:scale-105 transform"
-            >Transaksi</a
-          >
-          <a 
-            href="#pelanggan"
-            class="hover:text-blue-600 transition-colors duration-200 hover:scale-105 transform"
-            >Data Pelanggan</a
-          >
-          <a
-            href="#lokasi"
-            class="hover:text-blue-600 transition-colors duration-200 hover:scale-105 transform"
-            >Lokasi</a
-          >
-        </div>
-        <a
-          href="https://wa.me/6281234567890"
-          target="_blank"
-          class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/30 hover:-translate-y-0.5 flex items-center gap-2"
-        >
-          <i class="fab font-bold fa-whatsapp"></i> Order Online
-        </a>
-      </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section
-      id="hero"
-      class="max-w-6xl mx-auto px-4 py-16 md:py-24 grid md:grid-cols-2 gap-8 items-center relative overflow-hidden"
-    >
-      <div class="transition-all duration-700 transform translate-y-0 relative z-10">
+        .animate-dance {
+            animation: dance 0.9s infinite ease-in-out;
+        }
         
-        <!-- Elemen Awan Bergerak di atas teks -->
-        <div class="flex items-center gap-4 mb-2 pointer-events-none select-none">
-          <i class="fas fa-cloud text-blue-300 text-3xl opacity-70 animate-cloud-slow"></i>
-          <i class="fas fa-cloud text-blue-200 text-2xl opacity-50 animate-cloud-fast"></i>
-          <i class="fas fa-cloud text-indigo-300 text-4xl opacity-40 animate-cloud-slow"></i>
+        /* Custom range slider for volume */
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #2563eb;
+            cursor: pointer;
+        }
+        .glass {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans transition-colors duration-300 antialiased selection:bg-brand-600 selection:text-white">
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="sticky top-0 z-40 w-full glass bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo (Bisa diubah lewat LOGO_JPG_URL / src img & BRAND_NAME) -->
+                <div class="flex items-center gap-2.5 group">
+                    <a href="#beranda" class="flex items-center gap-3 focus:outline-none">
+                        <div
+                            class="w-10 h-10 rounded-lg overflow-hidden transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3 flex items-center justify-center bg-white shadow-sm border border-slate-200"
+                        >
+                            <img
+                                id="navbar-logo-img"
+                                src="Image 2026-09-20 at 23.35.32.jpeg"
+                                alt="Logo Fotocopy Pratama"
+                                class="w-full h-full object-cover"
+                                onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232563eb%22 stroke-width=%222.2%22%3E%3Crect x=%226%22 y=%224%22 width=%2212%22 height=%2216%22 rx=%222%22/%3E%3Cpath d=%22M9 9h6M9 13h6%22/%3E%3C/svg%3E';"
+                            />
+                        </div>
+                        <span
+                            id="navbar-brand-text"
+                            class="text-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent transition-opacity duration-300"
+                        >Fotocopy Pratama</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600 dark:text-slate-300">
+                    <a href="#katalog" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Katalog</a>
+                    <a href="#kalkulator" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Kalkulator Harga</a>
+                    <a href="#sejarah-toko" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Sejarah Toko</a>
+                    <a href="#id-pelanggan" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">ID Pelanggan</a>
+                    <a href="#lokasi" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Lokasi</a>
+                </nav>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Store Status Badge (Desktop) -->
+                    <div id="store-status-badge" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/50">
+                        <span id="store-status-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse-soft"></span>
+                        <span id="store-status-text">Memeriksa...</span>
+                    </div>
+
+                    <!-- Dark Mode Toggle -->
+                    <button id="theme-toggle" aria-label="Ganti Tema" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                    </button>
+
+                    <!-- Cart Button -->
+                    <button onclick="openCart()" class="relative flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-md shadow-brand-600/20 transition-all active:scale-95">
+                        <i data-lucide="shopping-bag" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                        <span class="hidden sm:inline">Keranjang</span>
+                        <span id="cart-badge" class="flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[11px] font-bold bg-white text-brand-700 rounded-full">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section id="beranda" class="relative overflow-hidden pt-10 pb-16 md:pt-16 md:pb-24">
+        <div class="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand-500/10 dark:bg-brand-600/10 rounded-full blur-3xl"></div>
+            <div class="absolute top-32 -left-24 w-72 h-72 bg-emerald-500/10 dark:bg-emerald-600/10 rounded-full blur-3xl"></div>
         </div>
 
-        <span
-          class="bg-blue-100 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider inline-block animate-pulse"
-          >Cepat & Berkualitas</span
-        >
-        <h1
-          class="text-4xl md:text-5xl font-extrabold mt-4 mb-4 text-slate-900 leading-tight"
-        >
-          Solusi Cetak & Fotokopi Serba Digital
-        </h1>
-        <p class="text-slate-600 text-lg mb-6">
-          Cetak dokumen, jilid skripsi, hingga cetak banner tanpa antre. Upload
-          file Anda dan ambil saat sudah selesai.
-        </p>
-        <div class="flex flex-wrap gap-4">
-          <a
-            href="#gambar"
-            class="bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold shadow-lg shadow-blue-500/30 hover:bg-blue-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/40"
-            >Lihat Koleksi Kami</a
-          >
-          <a
-            href="#lokasi"
-            class="bg-white border border-slate-200 text-slate-700 px-6 py-3 rounded-xl font-semibold hover:bg-slate-100 transition-all duration-300 hover:-translate-y-1"
-            >Cari Cabang</a
-          >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <!-- Animasi Awan Bergerak -->
+                    <div class="relative h-14 w-full max-w-xs mx-auto lg:mx-0 mb-5 overflow-hidden flex items-center pointer-events-none select-none" aria-hidden="true">
+                        <!-- Awan Besar (Depan) -->
+                        <svg class="w-20 h-11 text-sky-400/70 dark:text-sky-400/30 animate-cloud-fast drop-shadow-sm" viewBox="0 0 64 36" fill="currentColor">
+                            <path d="M18 32h29a10 10 0 0 0 1.4-19.9A13.5 13.5 0 0 0 22.8 9.2 11 11 0 0 0 18 32Z"/>
+                        </svg>
+                        <!-- Awan Kecil (Belakang) -->
+                        <svg class="w-14 h-8 text-blue-300/70 dark:text-indigo-400/30 animate-cloud-slow -ml-4 -mt-5" viewBox="0 0 64 36" fill="currentColor">
+                            <path d="M18 32h29a10 10 0 0 0 1.4-19.9A13.5 13.5 0 0 0 22.8 9.2 11 11 0 0 0 18 32Z"/>
+                        </svg>
+                        <!-- Awan Sedang -->
+                        <svg class="w-16 h-9 text-sky-300/60 dark:text-sky-500/25 animate-cloud-fast ml-4 mt-3" style="animation-delay: -3s;" viewBox="0 0 64 36" fill="currentColor">
+                            <path d="M18 32h29a10 10 0 0 0 1.4-19.9A13.5 13.5 0 0 0 22.8 9.2 11 11 0 0 0 18 32Z"/>
+                        </svg>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15] mb-6">
+                        Fotocopy, Print & Jilid <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-indigo-600 dark:from-brand-400 dark:to-indigo-400">Tanpa Antre</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Pesan dari rumah atau kampus, hitung estimasi biaya langsung, dapatkan ID Pelanggan unik, dan kirim pesanan Anda langsung ke WhatsApp kami.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4">
+                        <a href="#katalog" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold shadow-lg shadow-brand-600/25 transition-all hover:-translate-y-0.5">
+                            <i data-lucide="layout-grid" class="w-5 h-5"></i>
+                            Lihat Katalog Harga
+                        </a>
+                        <a href="#kalkulator" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-white font-bold border border-slate-200 dark:border-slate-700 shadow-sm transition-all">
+                            <i data-lucide="calculator" class="w-5 h-5 text-brand-600 dark:text-brand-400"></i>
+                            Hitung Estimasi
+                        </a>
+                    </div>
+
+                    <!-- Mini Features -->
+                    <div class="grid grid-cols-3 gap-4 mt-10 pt-8 border-t border-slate-200/80 dark:border-slate-800/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-2xl font-extrabold text-slate-900 dark:text-white">5 Menit</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Layanan Ekspres</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-extrabold text-slate-900 dark:text-white">100%</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Hasil Tepat</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Card / Visual -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-brand-50 dark:bg-brand-900/40 flex items-center justify-center text-brand-600 dark:text-brand-400">
+                                    <i data-lucide="printer" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 dark:text-white">Alur Pesan Mudah</h3>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">3 langkah selesai</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 text-xs font-bold">Fast Respon</span>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60">
+                                <span class="w-7 h-7 rounded-full bg-brand-600 text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                                <div>
+                                    <p class="font-semibold text-sm text-slate-900 dark:text-white">Pilih Barang / Hitung Print</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Masukkan dokumen atau ATK ke keranjang pesanan Anda.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60">
+                                <span class="w-7 h-7 rounded-full bg-brand-600 text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                                <div>
+                                    <p class="font-semibold text-sm text-slate-900 dark:text-white">Dapatkan ID Pelanggan</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Simpan ID unik (CP-2026-XXXX) untuk riwayat & prioritas.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-900/20 border border-emerald-200/70 dark:border-emerald-800/50">
+                                <span class="w-7 h-7 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
+                                <div>
+                                    <p class="font-semibold text-sm text-emerald-900 dark:text-emerald-300">Kirim via WhatsApp</p>
+                                    <p class="text-xs text-emerald-700/80 dark:text-emerald-400/80 mt-0.5">Tinggal klik & kirim file PDF/DOCX di chat admin kami.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
-    
-      <div
-        class="bg-gradient-to-tr from-blue-600 to-indigo-500 rounded-2xl p-8 text-white shadow-2xl relative overflow-hidden transition-all duration-500 hover:scale-[1.02]"
-      >
-        <div
-          class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-2xl animate-pulse"
-        ></div>
-        <div class="relative z-10">
-          <h3 class="text-2xl font-bold mb-2">Layanan Express 24/7</h3>
-          <p class="text-blue-100 mb-6">
-            Kirim berkas kapan saja via WhatsApp, kami siapkan dokumen Anda.
-          </p>
-          <div class="space-y-3">
-            <div
-              class="flex items-center gap-3 bg-white/10 backdrop-blur-md p-3 rounded-lg transition-all duration-300 hover:bg-white/20 hover:translate-x-1"
-            >
-              <i class="fas fa-check-circle text-green-400"></i> Cetak Dokumen High Speed
-            </div>
-            <div
-              class="flex items-center gap-3 bg-white/10 backdrop-blur-md p-3 rounded-lg transition-all duration-300 hover:bg-white/20 hover:translate-x-1"
-            >
-              <i class="fas fa-check-circle text-green-400"></i> Jilid Hardcover & Skripsi
-            </div>
-            <div
-              class="flex items-center gap-3 bg-white/10 backdrop-blur-md p-3 rounded-lg transition-all duration-300 hover:bg-white/20 hover:translate-x-1"
-            >
-              <i class="fas fa-check-circle text-green-400"></i> Scan Dokumen HD
-            </div>
-          </div>
-        </div>
-      </div>
     </section>
 
-    <!-- Sejarah Perusahaan -->
-    <section id="sejarah" class="bg-white py-16 border-y border-slate-200">
-      <div class="max-w-6xl mx-auto px-4">
-        <div class="text-center mb-12">
-          <h2 class="text-3xl font-bold text-slate-900">Sejarah Perusahaan</h2>
-          <p class="text-slate-600 mt-2">
-            Perjalanan kami melayani kebutuhan cetak masyarakat
-          </p>
+    <!-- ================= SEJARAH TOKO (DI ATAS ID PELANGGAN) ================= -->
+    <section id="sejarah-toko" class="pt-6 pb-2">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 md:p-10 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-8">
+                    <div class="max-w-3xl">
+                        <span class="inline-flex items-center gap-1.5 text-brand-600 dark:text-brand-400 font-bold text-xs uppercase tracking-wider mb-2">
+                            <i data-lucide="book-open" class="w-4 h-4"></i> Sejarah Toko
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-4">
+                            Perjalanan Fotocopy Pratama Melayani Kebutuhan Cetak Masyarakat
+                        </h2>
+                        <div class="space-y-3 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                            <p>
+                                Fotocopy Pratama berawal dari kios fotocopy rumahan sederhana yang fokus membantu kebutuhan administrasi warga, pelajar, dan mahasiswa di sekitar Kramat Jati, Jakarta Timur. Seiring waktu, kepercayaan pelanggan mendorong kami memperbarui mesin cetak, memperluas pilihan penjilidan, serta melengkapi stok ATK dan produk pendukung.
+                            </p>
+                            <p>
+                                Kini Fotocopy Pratama memadukan pelayanan tatap muka yang ramah dengan pemesanan digital berbasis ID Pelanggan agar proses cetak tugas, berkas kantor, hingga skripsi terasa lebih cepat, rapi, dan terukur.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-3 lg:w-64 shrink-0">
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+                            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Fokus Awal</p>
+                            <p class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">Fotocopy & Dokumen Warga</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+                            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Pengembangan</p>
+                            <p class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">Print Warna, Jilid & ATK</p>
+                        </div>
+                        <div class="col-span-2 sm:col-span-1 lg:col-span-1 p-4 rounded-2xl bg-brand-50/70 dark:bg-brand-900/20 border border-brand-200/70 dark:border-brand-800/50">
+                            <p class="text-xs font-semibold text-brand-700 dark:text-brand-300">Komitmen</p>
+                            <p class="text-sm font-bold text-brand-900 dark:text-brand-200 mt-0.5">Cepat, Rapi & Transparan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="grid md:grid-cols-3 gap-8">
-          <div
-            class="bg-slate-50 p-6 rounded-2xl border border-slate-100 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-blue-200 group"
-          >
-            <span
-              class="text-blue-600 font-bold text-lg inline-block transition-transform duration-300 group-hover:scale-110"
-              >2013</span
-            >
-            <h3 class="text-xl font-semibold mt-2 mb-2">
-              Berdiri Pertama Kali
-            </h3>
-            <p class="text-slate-600 text-sm">
-              Fotocopy Pratama didirikan pada tahun 2013 sebagai sebuah badan
-              usaha perseorangan yang bergerak di bidang layanan jasa
-              dokumentasi dan penyediaan alat tulis kantor.
-            </p>
-          </div>
-          <div
-            class="bg-slate-50 p-6 rounded-2xl border border-slate-100 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-blue-200 group"
-          >
-            <h3 class="text-xl font-semibold mt-2 mb-2">Visi</h3>
-            <p class="text-slate-600 text-sm">
-              Menambahkan mesin digital printing modern dan sistem pemesanan
-              berkas jarak jauh.
-            </p>
-          </div>
-          <div
-            class="bg-slate-50 p-6 rounded-2xl border border-slate-100 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-blue-200 group"
-          >
-            <h3 class="text-xl font-semibold mt-2 mb-2">Misi</h3>
-            <p class="text-slate-600 text-sm">
-              Kini memiliki 5 cabang modern dengan integrasi pemesanan secara
-              online.
-            </p>
-          </div>
-        </div>
-      </div>
     </section>
 
-    <!-- Gambar Company -->
-    <section id="gambar" class="bg-white py-16 border-y border-slate-200">
-      <div class="max-w-4xl mx-auto px-4">
-        <div class="text-center mb-10">
-          <h2 class="text-3xl font-bold text-slate-900">
-            Gambar Profile Company
-          </h2>
-          <p class="text-slate-600 mt-2">
-            Fasilitas dan perlengkapan penunjang kualitas pelayanan kami
-          </p>
+    <!-- ================= ID PELANGGAN BANNER ================= -->
+    <section id="id-pelanggan" class="py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-brand-600 to-indigo-700 rounded-3xl p-6 sm:p-8 md:p-10 text-white shadow-xl shadow-brand-600/20 relative overflow-hidden">
+                <div class="absolute right-0 top-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+                <div class="relative z-10 grid md:grid-cols-12 gap-6 items-center">
+                    <div class="md:col-span-7">
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-semibold mb-3">
+                            <i data-lucide="badge-check" class="w-3.5 h-3.5"></i> Kartu Member Digital
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">ID Pelanggan Fotocopy Pratama Anda</h2>
+                        <p class="text-brand-100 text-sm sm:text-base max-w-xl">
+                            ID ini tersimpan otomatis di perangkat Anda agar memudahkan admin mengenali pesanan, mencatat poin loyalitas, dan mempercepat antrean saat pengambilan.
+                        </p>
+                    </div>
+                    <div class="md:col-span-5">
+                        <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl p-4 sm:p-5">
+                            <label for="customer-id-display" class="block text-xs font-semibold text-brand-100 uppercase tracking-wider mb-2">ID Aktif Anda</label>
+                            <div class="flex items-center gap-2 mb-3">
+                                <input id="customer-id-display" type="text" readonly value="CP-2026-0001"
+                                    class="w-full px-4 py-2.5 rounded-xl bg-white text-slate-900 font-mono font-bold text-lg tracking-wider text-center focus:outline-none">
+                                <button onclick="copyCustomerId()" title="Salin ID" class="p-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white transition-colors shrink-0 shadow-md">
+                                    <i data-lucide="copy" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+                            <button onclick="generateNewCustomerId()" class="w-full py-2.5 px-4 rounded-xl bg-white/20 hover:bg-white/30 text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors">
+                                <i data-lucide="refresh-cw" class="w-4 h-4"></i> Buat ID Baru
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div
-            class="bg-slate-100 p-3 rounded-2xl shadow-sm overflow-hidden group"
-          >
-            <img
-              src="https://bangkitperkasa.com/storage/2023/12/Buku-Tulis-Campuss-50-Lembar.jpeg"
-              alt="Buku"
-              class="w-full h-64 object-cover rounded-xl transition-transform duration-300 group-hover:scale-105"
-            />
-            <p class="text-center text-sm font-medium text-slate-700 mt-3">
-              Buku
-            </p>
-          </div>
-          <div
-            class="bg-slate-100 p-3 rounded-2xl shadow-sm overflow-hidden group"
-          >
-            <img
-              src="https://down-id.img.susercontent.com/file/4dbbc5d5c1f8bbdd16f283c1cf3ba8e0"
-              alt="pulpen"
-              class="w-full h-64 object-cover rounded-xl transition-transform duration-300 group-hover:scale-105"
-            />
-            <p class="text-center text-sm font-medium text-slate-700 mt-3">
-              Pulpen
-            </p>
-          </div>
-          <div
-            class="bg-slate-100 p-3 rounded-2xl shadow-sm overflow-hidden group"
-          >
-            <img
-              src="https://siplah.blibli.com/data/images/SAGH-0001-00017/980c8e5f-d008-4df6-b975-38541405452c.jpg"
-              alt="Penggaris"
-              class="w-full h-64 object-cover rounded-xl transition-transform duration-300 group-hover:scale-105"
-            />
-            <p class="text-center text-sm font-medium text-slate-700 mt-3">
-              Penggaris
-            </p>
-          </div>
-          <div
-            class="bg-slate-100 p-3 rounded-2xl shadow-sm overflow-hidden group"
-          >
-            <img
-              src="https://images.tokopedia.net/img/cache/700/aphluv/1997/1/1/77564e6e822d4b6c839d2a3be492f16f~.jpeg.webp"
-              alt="Penghapus"
-              class="w-full h-64 object-cover rounded-xl transition-transform duration-300 group-hover:scale-105"
-            />
-            <p class="text-center text-sm font-medium text-slate-700 mt-3">
-              Penghapus
-            </p>
-          </div>
-          <div 
-          class="bg-slate-100 p-3 rounded-2xl shadow-sm overflow-hidden group">
-          <img
-              src="https://andalanatk.com/upload/produk/315035_produk.jpg"
-              alt="Tape-ex"
-              class="w-full h-64 object-cover rounded-xl transition-transform duration-300 group-hover:scale-105"
-            />
-            <p class="text-center text-sm font-medium text-slate-700 mt-3">
-              Tape-ex
-            </p>
-          </div>
-          <div class="bg-slate-100 p-3 rounded-2xl shadow-sm overflow-hidden group">
-            <img
-              src="https://shop.kenko.co.id/image/cache/catalog/product/Stapler/Stapler-HD-10-700x700.jpg"
-              alt="Stapeler"
-              class="w-full h-64 object-cover rounded-xl transition-transform duration-300 group-hover:scale-105"
-            />
-            <p class="text-center text-sm font-medium text-slate-700 mt-3">
-              Stapeler
-            </p>
-          </div>
-          <div class="bg-slate-100 p-3 rounded-2xl shadow-sm overflow-hidden group">
-            <img
-              src="https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/080258ae85e449e5accca0c58ad28a00~tplv-aphluv4xwc-white-pad-v1:500:500.jpeg"
-              alt="Paper clip"
-              class="w-full h-64 object-cover rounded-xl transition-transform duration-300 group-hover:scale-105"
-            />
-            <p class="text-center text-sm font-medium text-slate-700 mt-3">
-              Paper clip
-            </p>
-        </div>
-        <div class="bg-slate-100 p-3 rounded-2xl shadow-sm overflow-hidden group">
-            <img
-              src="https://images.tokopedia.net/img/cache/700/VqbcmM/2022/3/27/ad623996-8ffc-4dee-a0b4-fb6fb1b34bf6.jpg.webp"
-              alt="Spidol"
-              class="w-full h-64 object-cover rounded-xl transition-transform duration-300 group-hover:scale-105"
-            />
-            <p class="text-center text-sm font-medium text-slate-700 mt-3">
-              Spidol 
-            </p>
-        </div>
-        <div class="bg-slate-100 p-3 rounded-2xl shadow-sm overflow-hidden group">
-            <img
-              src="https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full//103/MTA-54657841/joyko_pencil_-_pensil_2b_joyko_p-88_hijau_1_box_full01_epx0mi6w.jpg"
-              alt="Pensil 2B"
-              class="w-full h-64 object-cover rounded-xl transition-transform duration-300 group-hover:scale-105"
-            />
-            <p class="text-center text-sm font-medium text-slate-700 mt-3">
-              Pensil 2B
-            </p>
-        </div>
-        <div class="bg-slate-100 p-3 rounded-2xl shadow-sm overflow-hidden group">
-            <img
-              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReSPwz7qV86q8xb7S_YYY8bSMjOAgAw2MibrdNd-tbFCcIWK2w5RFBgSAb&s=10"
-              alt="Stabilo"
-              class="w-full h-64 object-cover rounded-xl transition-transform duration-300 group-hover:scale-105"
-            />
-            <p class="text-center text-sm font-medium text-slate-700 mt-3">
-              Stabilo
-            </p>
-        </div>
-      </div>
     </section>
+
+    <!-- ================= KATALOG BARANG & LAYANAN ================= -->
+    <section id="katalog" class="py-16 md:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-brand-600 dark:text-brand-400 font-bold text-sm uppercase tracking-wider">Katalog Lengkap</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">Barang & Layanan Kami</h2>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="relative w-full md:w-80">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="search-input" oninput="filterProducts()" placeholder="Cari layanan, kertas, jilid, produk..."
+                        class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition-shadow">
+                </div>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex flex-wrap gap-2 mb-8" id="category-filters">
+                <button onclick="setCategory('Semua')" data-cat="Semua" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white shadow-sm transition-all">Semua</button>
+                <button onclick="setCategory('Fotocopy & Print')" data-cat="Fotocopy & Print" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-400 transition-all">Fotocopy & Print</button>
+                <button onclick="setCategory('Jilid & Finishing')" data-cat="Jilid & Finishing" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-400 transition-all">Jilid & Finishing</button>
+                <button onclick="setCategory('ATK & Kertas')" data-cat="ATK & Kertas" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-400 transition-all">ATK & Kertas</button>
+                <button onclick="setCategory('Layanan Cepat')" data-cat="Layanan Cepat" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-400 transition-all">Layanan Cepat</button>
+                <button onclick="setCategory('Produk')" data-cat="Produk" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-400 transition-all">Produk</button>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Populated by JavaScript -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="empty-state" class="hidden text-center py-16 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
+                <i data-lucide="search-x" class="w-12 h-12 text-slate-300 dark:text-slate-600 mx-auto mb-3"></i>
+                <p class="font-bold text-slate-800 dark:text-slate-200">Produk tidak ditemukan</p>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Coba gunakan kata kunci lain atau pilih kategori "Semua".</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= KALKULATOR ESTIMASI HARGA ================= -->
+    <section id="kalkulator" class="py-16 bg-white dark:bg-slate-900/50 border-y border-slate-200/80 dark:border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-brand-600 dark:text-brand-400 font-bold text-sm uppercase tracking-wider">Simulasi Biaya</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">Kalkulator Print & Fotocopy</h2>
+                <p class="text-sm sm:text-base text-slate-500 dark:text-slate-400 mt-2">Hitung perkiraan biaya tugas, laporan, atau skripsi Anda secara instan sebelum memesan.</p>
+            </div>
+
+            <div class="bg-[#F8FAFC] dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-lg">
+                <div class="grid md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-7 space-y-5">
+                        <!-- Jenis Layanan -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Jenis Cetak</label>
+                            <select id="calc-type" onchange="calculatePrice()" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold focus:ring-2 focus:ring-brand-500 outline-none">
+                                <option value="300">Fotocopy Hitam Putih (Rp 300 / lbr)</option>
+                                <option value="500">Print Hitam Putih Dokumen (Rp 500 / lbr)</option>
+                                <option value="1500">Print Warna Standar (Rp 1.500 / lbr)</option>
+                                <option value="2500">Print Warna Full Block / Gambar (Rp 2.500 / lbr)</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <!-- Ukuran Kertas -->
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Ukuran Kertas</label>
+                                <select id="calc-paper" onchange="calculatePrice()" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold focus:ring-2 focus:ring-brand-500 outline-none">
+                                    <option value="1">A4 (Standar)</option>
+                                    <option value="1.1">F4 / Folio (+10%)</option>
+                                    <option value="2.5">A3 Poster (2.5x)</option>
+                                </select>
+                            </div>
+                            <!-- Jumlah Halaman -->
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Jumlah Halaman</label>
+                                <input id="calc-pages" type="number" min="1" value="20" oninput="calculatePrice()" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold focus:ring-2 focus:ring-brand-500 outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Opsi Jilid -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Opsi Jilid / Finishing</label>
+                            <select id="calc-binding" onchange="calculatePrice()" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold focus:ring-2 focus:ring-brand-500 outline-none">
+                                <option value="0">Tanpa Jilid (Rp 0)</option>
+                                <option value="5000">Jilid Lakban / Mika (Rp 5.000)</option>
+                                <option value="10000">Jilid Spiral Plastik/Kawat (Rp 10.000)</option>
+                                <option value="35000">Jilid Hardcover Skripsi (Rp 35.000)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Result Box -->
+                    <div class="md:col-span-5 bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 text-center">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Estimasi Total Harga</p>
+                        <p id="calc-result" class="text-4xl font-extrabold text-brand-600 dark:text-brand-400 my-3">Rp 10.000</p>
+                        <p id="calc-summary" class="text-xs text-slate-500 dark:text-slate-400 mb-6">20 halaman × A4 + Tanpa Jilid</p>
+                        <button onclick="addCalculatedToCart()" class="w-full py-3.5 px-5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-brand-600/20 transition-all active:scale-95">
+                            <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                            Tambah ke Keranjang
+                        </button>
+                        <p class="text-[11px] text-slate-400 mt-3">*Harga final dapat menyesuaikan tingkat kepadatan tinta.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= LOKASI & JAM OPERASIONAL ================= -->
+    <section id="lokasi" class="py-16 md:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Info Card -->
+                <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="text-brand-600 dark:text-brand-400 font-bold text-sm uppercase tracking-wider">Kunjungi Toko Kami</span>
+                        <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1 mb-6">Lokasi & Jam Buka</h2>
+
+                        <div class="space-y-5">
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-2xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 dark:text-white text-sm">Alamat Lengkap</h4>
+                                    <p id="store-address" class="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                                       Jl. Sekolahan No.68, RT.4/RW.2, Kp. Tengah, Kec. Kramat jati, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13540
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="clock" class="w-5 h-5"></i>
+                                </div>
+                                <div class="w-full">
+                                    <div class="flex items-center justify-between">
+                                        <h4 class="font-bold text-slate-900 dark:text-white text-sm">Jam Operasional</h4>
+                                        <span id="location-status-pill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400">Memeriksa...</span>
+                                    </div>
+                                    <div class="mt-2 space-y-1.5 text-sm text-slate-600 dark:text-slate-400">
+                                        <div class="flex justify-between">
+                                            <span>Senin - Jumat</span>
+                                            <span class="font-semibold text-slate-800 dark:text-slate-200">06.00 - 17.30 WIB</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span>Sabtu - Minggu</span>
+                                            <span class="font-semibold text-slate-800 dark:text-slate-200">Tutup</span>
+                                        </div>
+                                    </div>
+                                    <p id="store-status-detail" class="text-xs text-slate-500 dark:text-slate-400 mt-2"></p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-2xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="phone-call" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 dark:text-white text-sm">Kontak WhatsApp</h4>
+                                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">+62 817-7658-9792 (Admin)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 mt-8 pt-6 border-t border-slate-100 dark:border-slate-800">
+                        <a href="https://maps.app.goo.gl/AJLM3tYDGXvGDajr7" target="_blank" rel="noopener noreferrer"
+                           class="py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold flex items-center justify-center gap-2 transition-colors">
+                            <i data-lucide="external-link" class="w-4 h-4"></i> Google Maps
+                        </a>
+                        <button onclick="copyAddress()" class="py-3 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-sm font-bold flex items-center justify-center gap-2 transition-colors">
+                            <i data-lucide="copy" class="w-4 h-4"></i> Salin Alamat
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Map Embed -->
+                <div class="lg:col-span-7 rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm min-h-[360px] bg-slate-200 dark:bg-slate-800">
+                    <iframe 
+                        title="Peta Lokasi Fotocopy Pratama, Jakarta Timur"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.8115682126867!2d106.8677508!3d-6.2876564!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3f93bc38819%3A0xf8b327c8d0b18239!2sFOTOCOPY%20PRATAMA!5e0!3m2!1sid!2sid!4v1710000000000!5m2!1sid!2sid" 
+                        class="w-full h-full min-h-[360px] border-0 grayscale-[20%] contrast-[1.05]" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
 
     <!-- Video / Media Profile Fotocopy -->
-    <section id="fotocopy" class="bg-slate-50 py-16 border-y border-slate-200">
+    <section id="fotocopy" class="bg-[#F8FAFC] dark:bg-slate-950 pt-16 pb-16 border-t border-slate-200 dark:border-slate-800 transition-colors duration-300">
       <div class="max-w-3xl mx-auto px-4">
-        <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200 text-center">
-          <h3 class="text-2xl font-bold text-slate-900 mb-4">
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 text-center">
+          <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">
             ~ Profile Company Fotocopy ~
           </h3>
-          
-          <a 
-            href="https://youtu.be/mVGtgm-sp54?si=CI2lJqY_sKfpt6L5" 
-            target="_blank" 
-            rel="noopener noreferrer" 
+
+          <a
+            href="https://youtu.be/mVGtgm-sp54?si=CI2lJqY_sKfpt6L5"
+            target="_blank"
+            rel="noopener noreferrer"
             class="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-red-950 h-72 md:h-96 flex flex-col justify-center items-center p-6 border border-slate-800 transition-all duration-300 hover:shadow-2xl hover:scale-[1.01]"
           >
             <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors duration-300"></div>
 
             <div class="relative z-10 flex flex-col items-center">
-              <div class="w-20 h-20 bg-red-600 text-white rounded-2xl flex items-center justify-center text-4xl shadow-xl shadow-red-600/40 group-hover:scale-110 group-hover:bg-red-500 transition-all duration-300 mb-4">
-                <i class="fab fa-youtube"></i>
+              <div class="w-20 h-20 bg-red-600 text-white rounded-2xl flex items-center justify-center shadow-xl shadow-red-600/40 group-hover:scale-110 group-hover:bg-red-500 transition-all duration-300 mb-4">
+                <svg class="w-11 h-11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M8 6.82v10.36c0 .79.87 1.27 1.54.84l8.14-5.18c.62-.39.62-1.29 0-1.69L9.54 5.98C8.87 5.55 8 6.03 8 6.82Z" fill="#ffffff"/>
+                </svg>
               </div>
 
               <h4 class="text-xl md:text-2xl font-bold text-white mb-2">Tonton Video Profil Kami</h4>
@@ -405,7 +569,7 @@
               </p>
 
               <span class="inline-flex items-center gap-2 bg-white text-slate-900 hover:bg-red-600 hover:text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 shadow-md">
-                <i class="fas fa-play text-xs"></i> Tonton di YouTube
+                <i data-lucide="play" class="w-4 h-4 fill-current"></i> Tonton di YouTube
               </span>
             </div>
           </a>
@@ -413,283 +577,724 @@
       </div>
     </section>
 
-    <!-- Layanan Print, Scan & Fotocopy -->
-    <section id="layanan" class="bg-slate-50 py-16 border-y border-slate-200">
-      <div class="max-w-6xl mx-auto px-4">
-        <div class="text-center mb-12">
-          <h2 class="text-3xl font-bold text-slate-900">Layanan Print, Scan & Fotocopy</h2>
-          <p class="text-slate-600 mt-2">Berbagai pilihan layanan cetak profesional untuk kebutuhan Anda</p>
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center">
+            <p class="text-sm text-center">
+                &copy; 2026 Fotocopy Pratama,Jakarta Timur.
+            </p>
         </div>
-        <div class="grid md:grid-cols-3 gap-6">
-          <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-all">
-            <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl mb-4">
-              <i class="fas fa-copy"></i>
-            </div>
-            <h3 class="text-xl font-bold mb-2">Fotocopy Kilat</h3>
-            <p class="text-slate-600 text-sm mb-4">Layanan fotocopy hitam putih dan warna berkecepatan tinggi dengan hasil tajam dan kertas berkualitas.</p>
-            <ul class="text-sm text-slate-500 space-y-1">
-              <li><i class="fas fa-check text-green-500 mr-2"></i> Kertas A4, F4, A3</li>
-              <li><i class="fas fa-check text-green-500 mr-2"></i> Bolak-balik otomatis</li>
-            </ul>
-          </div>
-          <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-all">
-            <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center text-xl mb-4">
-              <i class="fas fa-print"></i>
-            </div>
-            <h3 class="text-xl font-bold mb-2">Print Dokumen</h3>
-            <p class="text-slate-600 text-sm mb-4">Cetak dokumen dari flashdisk, email, atau WhatsApp dengan berbagai pilihan gramatur kertas.</p>
-            <ul class="text-sm text-slate-500 space-y-1">
-              <li><i class="fas fa-check text-green-500 mr-2"></i> Print Laser / Inkjet</li>
-              <li><i class="fas fa-check text-green-500 mr-2"></i> Dokumen & Buku Warna</li>
-            </ul>
-          </div>
-          <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-all">
-            <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-xl mb-4">
-              <i class="fas fa-file-invoice"></i>
-            </div>
-            <h3 class="text-xl font-bold mb-2">Scan Resolusi Tinggi</h3>
-            <p class="text-slate-600 text-sm mb-4">Digitalisasi arsip, ijazah, atau dokumen penting lainnya ke dalam format PDF, JPEG, atau PNG berkualitas HD.</p>
-            <ul class="text-sm text-slate-500 space-y-1">
-              <li><i class="fas fa-check text-green-500 mr-2"></i> Scan A4 hingga A3</li>
-              <li><i class="fas fa-check text-green-500 mr-2"></i> Kirim langsung via Email/WA</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
+    </footer>
 
-    <!-- Transaksi Fotocopy & Pembayaran -->
-    <section id="transaksi" class="bg-white py-16 border-y border-slate-200">
-      <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10">
-        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
-          <h3 class="text-2xl font-bold text-slate-900 mb-4">Form Transaksi Baru</h3>
-          <form class="space-y-4">
-            <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">Nama Pelanggan</label>
-              <input type="text" placeholder="Masukkan nama pelanggan" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white" />
-            </div>
-            <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">Jenis Layanan</label>
-              <select class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
-                <option>Fotocopy A4/F4</option>
-                <option>Print Dokumen Warna</option>
-                <option>Scan Dokumen</option>
-                <option>Jilid Buku / Skripsi</option>
-              </select>
-            </div>
-            <div class="grid grid-cols-2 gap-4">
-              <div>
-                <label class="block text-sm font-medium text-slate-700 mb-1">Jumlah (Lembar/Pcs)</label>
-                <input type="number" placeholder="0" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white" />
-              </div>
-              <div>
-                <label class="block text-sm font-medium text-slate-700 mb-1">Metode Pembayaran</label>
-                <select class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
-                  <option>Tunai (Cash)</option>
-                  <option>QRIS / Transfer Bank</option>
-                  <option>E-Wallet (OVO/GoPay/Dana)</option>
-                </select>
-              </div>
-            </div>
-            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition-all shadow-md hover:shadow-blue-500/20">
-              Proses Transaksi & Pembayaran
-            </button>
-          </form>
+    <!-- ================= FLOATING PRINTER JOGET (Bottom Left) ================= -->
+    <a href="#kalkulator" title="Printer Joget Siap Cetak!"
+        class="fixed bottom-4 left-4 z-40 glass bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-xl px-3 py-2.5 flex items-center gap-2.5 hover:border-brand-400 transition-colors">
+        <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-md animate-dance shrink-0">
+            <i data-lucide="printer" class="w-5 h-5"></i>
         </div>
-
-        <div>
-          <h3 class="text-2xl font-bold text-slate-900 mb-4">Riwayat Transaksi</h3>
-          <div class="overflow-x-auto rounded-xl border border-slate-200">
-            <table class="w-full text-left border-collapse text-sm">
-              <thead class="bg-slate-100 text-slate-700 border-b border-slate-200">
-                <tr>
-                  <th class="p-3">ID</th>
-                  <th class="p-3">Pelanggan</th>
-                  <th class="p-3">Layanan</th>
-                  <th class="p-3">Status</th>
-                  <th class="p-3">Pembayaran</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-200 bg-white">
-                <tr>
-                  <td class="p-3 font-medium">#TRX001</td>
-                  <td class="p-3">Rahardian</td>
-                  <td class="p-3">Print Warna (50 lbr)</td>
-                  <td class="p-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs font-semibold">Selesai</span></td>
-                  <td class="p-3 text-slate-600">QRIS (Lunas)</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-medium">#TRX002</td>
-                  <td class="p-3">Rayhan</td>
-                  <td class="p-3">Fotocopy (120 lbr)</td>
-                  <td class="p-3"><span class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded text-xs font-semibold">Proses</span></td>
-                  <td class="p-3 text-slate-600">Tunai</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-medium">#TRX003</td>
-                  <td class="p-3">Ahmad Fauzi</td>
-                  <td class="p-3">Scan Dokumen</td>
-                  <td class="p-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs font-semibold">Selesai</span></td>
-                  <td class="p-3 text-slate-600">Transfer (Lunas)</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        <div class="hidden sm:block pr-1">
+            <p class="text-xs font-extrabold text-slate-900 dark:text-white leading-tight">Siap Cetak</p>
+            <p class="text-[10px] text-slate-500 dark:text-slate-400">Klik hitung biaya</p>
         </div>
-      </div>
-    </section>
-
-    <!-- Data Pelanggan -->
-    <section id="pelanggan" class="bg-slate-50 py-16 border-y border-slate-200">
-      <div class="max-w-6xl mx-auto px-4">
-        <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
-          <div>
-            <h2 class="text-3xl font-bold text-slate-900">Data Pelanggan Setia</h2>
-            <p class="text-slate-600 mt-1">Daftar pelanggan terdaftar dan member fotocopy</p>
-          </div>
-          <button class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2">
-            <i class="fas fa-user-plus"></i> Tambah Pelanggan
-          </button>
-        </div>
-        <div class="grid md:grid-cols-3 gap-6">
-          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
-            <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-lg">R</div>
-            <div>
-              <h4 class="font-bold text-slate-900">Rahardian</h4>
-              <p class="text-xs text-slate-500">0812-3456-7891</p>
-              <span class="inline-block mt-1 text-xs bg-blue-50 text-blue-600 px-2 py-0.5 rounded font-medium">Member VIP</span>
-            </div>
-          </div>
-          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
-            <div class="w-12 h-12 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-lg">R</div>
-            <div>
-              <h4 class="font-bold text-slate-900">Rayhan</h4>
-              <p class="text-xs text-slate-500">0856-7890-1234</p>
-              <span class="inline-block mt-1 text-xs bg-indigo-50 text-indigo-600 px-2 py-0.5 rounded font-medium">Pelanggan Umum</span>
-            </div>
-          </div>
-          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
-            <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-lg">AF</div>
-            <div>
-              <h4 class="font-bold text-slate-900">Ahmad Fauzi</h4>
-              <p class="text-xs text-slate-500">0821-9876-5432</p>
-              <span class="inline-block mt-1 text-xs bg-blue-50 text-blue-600 px-2 py-0.5 rounded font-medium">Member VIP</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Fitur Maps & Lokasi -->
-    <section id="lokasi" class="bg-slate-900 text-white py-16">
-      <div
-        class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-8 items-center"
-      >
-        <div>
-          <h2 class="text-3xl font-bold mb-4">Temukan Lokasi Kami</h2>
-          <p class="text-slate-400 mb-6">
-            Kunjungi cabang terdekat kami untuk layanan cetak langsung di tempat.
-          </p>
-          <div class="space-y-4">
-            <div
-              class="flex items-start gap-4 p-3 rounded-xl transition-all duration-300 hover:bg-slate-800/60"
-            >
-              <i
-                class="fas fa-map-marker-alt text-blue-500 text-xl mt-1 animate-bounce"
-              ></i>
-              <div>
-                <h4 class="font-bold">Cabang Utama</h4>
-                <p class="text-sm text-slate-400">
-                  Jl. Sekolahan no.68 Jakarta Timur
-                </p>
-                <p class="text-xs text-blue-400 mt-1">
-                  Buka: 07.00 - 22.00 WIB
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div
-          class="w-full h-64 bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 transition-all duration-300 hover:shadow-2xl hover:shadow-blue-500/10"
-        >
-          <iframe
-            class="w-full h-full border-0 filter grayscale hover:grayscale-0 transition-all duration-500"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.8115682126867!2d106.8677508!3d-6.2876564!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3f93bc38819%3A0xf8b327c8d0b18239!2sFOTOCOPY%20PRATAMA!5e0!3m2!1sid!2sid!4v1710000000000!5m2!1sid!2sid"
-            allowfullscreen=""
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-          >
-          </iframe>
-        </div>
-      </div>
-    </section>
-
-    <!-- Floating Animasi Printer Joget (Kiri Bawah) -->
-    <div
-      class="fixed bottom-5 left-5 z-50 flex items-center gap-2 bg-white/90 backdrop-blur-md px-3 py-2 rounded-2xl shadow-xl border border-slate-200 transition-all duration-300 hover:scale-105"
-    >
-      <div class="w-12 h-12 flex items-center justify-center animate-dance">
-        <i class="fas fa-print text-3xl text-blue-600"></i>
-      </div>
-      <div class="hidden sm:flex flex-col">
-        <span class="text-xs font-bold text-slate-800">Cetak Cepat!</span>
-        <span class="text-[10px] text-blue-600 font-semibold">Siap Melayani</span>
-      </div>
-    </div>
+    </a>
 
     <!-- Floating Music Player Widget (Kanan Bawah) -->
-    <div
-      class="fixed bottom-5 right-5 z-50 bg-white/90 backdrop-blur-md p-3 rounded-2xl shadow-xl border border-slate-200 flex items-center gap-3 transition-all duration-300 hover:scale-105"
-    >
-      <div
-        class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center animate-spin"
-        style="animation-duration: 8s"
-      >
-        <i class="fas fa-music text-sm"></i>
-      </div>
-      <div class="flex flex-col">
-        <span class="text-xs font-bold text-slate-800">Backsound Music</span>
-        <span class="text-[10px] text-slate-500">Fotocopy Pratama</span>
-      </div>
-      <audio id="bg-music" loop>
-        <source
-          src="Oasis - Whatever Official Instrumental.mp3"
-          type="audio/mpeg"
-        />
-      </audio>
-      <button
-        onclick="toggleMusic()"
-        id="music-btn"
-        class="ml-2 w-9 h-9 rounded-xl bg-slate-100 hover:bg-blue-50 text-blue-600 flex items-center justify-center transition-colors"
-      >
-        <i id="music-icon" class="fas fa-play text-xs"></i>
-      </button>
+    <div id="music-widget" class="fixed bottom-5 right-5 z-50 bg-white/90 dark:bg-slate-900/90 glass p-3 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 flex items-center gap-3 transition-all duration-300 hover:scale-105">
+        <div id="music-disc" class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center shrink-0" style="animation: spin 8s linear infinite; animation-play-state: paused;">
+            <i data-lucide="music" class="w-4 h-4"></i>
+        </div>
+        <div class="flex flex-col min-w-0 max-w-[160px]">
+            <span class="text-xs font-bold text-slate-800 dark:text-white truncate">Backsound Music</span>
+            <span class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Fotocopy Pratama</span>
+        </div>
+        <audio id="bg-music" loop preload="metadata">
+            <source src="Oasis - Whatever Official Instrumental.mp3" type="audio/mpeg" />
+        </audio>
+        <button type="button" onclick="toggleMusic()" id="music-btn" aria-label="Putar atau jeda musik latar"
+            class="ml-2 w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 text-blue-600 dark:text-blue-400 flex items-center justify-center transition-colors shrink-0">
+            <i id="music-icon" data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
+        </button>
     </div>
 
-    <!-- Script Kontrol Musik -->
+    <!-- ================= MODAL DETAIL PRODUK (GAMBAR & HARGA) ================= -->
+    <div id="product-detail-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-slate-950/65 backdrop-blur-sm" onclick="closeProductModal()"></div>
+        <div class="relative z-10 w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800">
+            <button onclick="closeProductModal()" aria-label="Tutup Detail Produk"
+                class="absolute top-3 right-3 z-20 p-2 rounded-full bg-black/35 hover:bg-black/55 text-white backdrop-blur-sm transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="modal-product-visual" class="h-60 flex items-center justify-center relative overflow-hidden">
+                <!-- Populated by JS -->
+            </div>
+            <div class="p-6">
+                <span id="modal-product-category" class="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 mb-3"></span>
+                <h3 id="modal-product-name" class="text-xl font-extrabold text-slate-900 dark:text-white leading-snug"></h3>
+                <p id="modal-product-desc" class="text-sm text-slate-500 dark:text-slate-400 mt-2 leading-relaxed"></p>
+
+                <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-4">
+                    <div>
+                        <p class="text-[11px] uppercase tracking-wider font-bold text-slate-400">Harga Barang</p>
+                        <p id="modal-product-price" class="text-2xl font-extrabold text-brand-600 dark:text-brand-400 leading-tight"></p>
+                        <span id="modal-product-unit" class="text-xs text-slate-400 font-medium"></span>
+                    </div>
+                    <button id="modal-add-cart-btn" class="px-5 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm flex items-center gap-2 shadow-lg shadow-brand-600/20 transition-all active:scale-95 shrink-0">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        Tambah
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= CART MODAL / DRAWER ================= -->
+    <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity" onclick="closeCart()"></div>
+        <div class="absolute inset-y-0 right-0 w-full max-w-md bg-white dark:bg-slate-900 shadow-2xl flex flex-col border-l border-slate-200 dark:border-slate-800">
+            <!-- Cart Header -->
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-slate-900 dark:text-white leading-tight">Keranjang Pesanan</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Siap dikirim ke WhatsApp</p>
+                    </div>
+                </div>
+                <button onclick="closeCart()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Cart Body (Scrollable) -->
+            <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                <!-- Items List -->
+                <div id="cart-items-container" class="space-y-3">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Checkout Form -->
+                <div id="checkout-form" class="pt-5 border-t border-slate-200 dark:border-slate-800 space-y-4 hidden">
+                    <h4 class="font-bold text-sm text-slate-900 dark:text-white uppercase tracking-wider">Data Pemesanan</h4>
+                    
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">ID Pelanggan (Otomatis)</label>
+                        <input id="checkout-id" type="text" readonly class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono font-bold text-brand-600 dark:text-brand-400">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Nama Pemesan *</label>
+                        <input id="checkout-name" type="text" placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Metode Pengambilan</label>
+                        <select id="checkout-delivery" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+                            <option value="Ambil di Toko">Ambil di Toko </option>
+                            <option value="COD (Cash On Delivery)">COD (Cash On Delivery)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Catatan Tambahan (Opsional)</label>
+                        <textarea id="checkout-notes" rows="2" placeholder="Misal: print bolak-balik, kertas 80gr, warna cover biru..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-brand-500 outline-none resize-none"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cart Footer -->
+            <div class="p-6 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/90">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-sm font-semibold text-slate-600 dark:text-slate-400">Estimasi Total</span>
+                    <span id="cart-total-price" class="text-2xl font-extrabold text-slate-900 dark:text-white">Rp 0</span>
+                </div>
+                <button onclick="orderViaWhatsApp()" class="w-full py-3.5 px-5 rounded-2xl bg-[#16A34A] hover:bg-green-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-green-600/20 transition-all active:scale-95">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    Order via WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TOAST NOTIFICATION ================= -->
+    <div id="toast" class="fixed top-24 right-4 z-50 transform translate-x-full opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-sm font-semibold border border-slate-700 dark:border-slate-200">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600 shrink-0"></i>
+            <span id="toast-message">Berhasil!</span>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
     <script>
-      function toggleMusic() {
-        const music = document.getElementById("bg-music");
-        const icon = document.getElementById("music-icon");
+        // 0. Konfigurasi Logo JPG & Nama Brand (ubah langsung di sini jika mengganti file)
+        const LOGO_JPG_URL = 'Image 2026-09-20 at 23.35.32.jpeg';
+        const BRAND_NAME = 'Fotocopy Pratama';
 
-        if (music.paused) {
-          music.play();
-          icon.classList.remove("fa-play");
-          icon.classList.add("fa-pause");
-        } else {
-          music.pause();
-          icon.classList.remove("fa-pause");
-          icon.classList.add("fa-play");
+        function applyNavbarLogo() {
+            const img = document.getElementById('navbar-logo-img');
+            const brandEl = document.getElementById('navbar-brand-text');
+            if (brandEl) brandEl.textContent = BRAND_NAME;
+            if (img && LOGO_JPG_URL) img.src = LOGO_JPG_URL;
         }
-      }
-    </script>
 
-    <!-- Footer -->
-    <footer
-      class="bg-slate-950 text-slate-500 py-6 text-center text-sm border-t border-slate-800"
-    >
-      <p>&copy; 2026 Fotocopy Pratama.</p>
-    </footer>
-  </body>
+        // 1. Data Katalog Produk & Layanan
+        const products = [
+            {
+                id: 'fc-a4',
+                name: 'Fotocopy HVS A4 / F4',
+                desc: 'Hitam putih atau warna, hasil bersih & tajam.',
+                price: 300,
+                unit: '/ lembar',
+                category: 'Fotocopy & Print',
+                gradient: 'from-blue-500 to-indigo-600',
+                svg: `<svg class="w-16 h-16 text-white drop-shadow-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="4" width="12" height="16" rx="2" fill="rgba(255,255,255,0.2)"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>`
+            },
+            {
+                id: 'print-dok',
+                name: 'Print Warna / Hitam Putih',
+                desc: 'Cocok untuk makalah, tugas sekolah, & skripsi.',
+                price: 1000,
+                unit: '/ lembar',
+                category: 'Fotocopy & Print',
+                gradient: 'from-indigo-500 to-purple-600',
+                svg: `<svg class="w-16 h-16 text-white drop-shadow-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" fill="rgba(255,255,255,0.2)"/></svg>`
+            },
+            {
+                id: 'jilid-all',
+                name: 'Jilid Spiral / Lakban / Hardcover',
+                desc: 'Finishing rapi dengan pilihan mika bening & warna.',
+                price: 10000,
+                unit: '/ buku',
+                category: 'Jilid & Finishing',
+                gradient: 'from-emerald-500 to-teal-600',
+                svg: `<svg class="w-16 h-16 text-white drop-shadow-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" fill="rgba(255,255,255,0.18)"/></svg>`
+            },
+            {
+                id: 'laminating',
+                name: 'Laminating KTP / A4',
+                desc: 'Pelindung dokumen tahan air & tidak mudah kusut.',
+                price: 4000,
+                unit: '/ lembar',
+                category: 'Jilid & Finishing',
+                gradient: 'from-cyan-500 to-blue-600',
+                svg: `<svg class="w-16 h-16 text-white drop-shadow-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2" fill="rgba(255,255,255,0.2)"/><path d="m7 15 4-4 3 3 3-4"/></svg>`
+            },
+            {
+                id: 'cetak-foto',
+                name: 'Cetak Foto (3R, 4R, Pas Foto)',
+                desc: 'Kertas foto glossy tebal, warna cerah & awet.',
+                price: 5000,
+                unit: '/ paket',
+                category: 'Layanan Cepat',
+                gradient: 'from-rose-500 to-pink-600',
+                svg: `<svg class="w-16 h-16 text-white drop-shadow-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2" fill="rgba(255,255,255,0.2)"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>`
+            },
+            {
+                id: 'scan-pdf',
+                name: 'Scan Dokumen ke PDF',
+                desc: 'Resolusi tinggi, langsung kirim via WA atau Email.',
+                price: 2000,
+                unit: '/ lembar',
+                category: 'Layanan Cepat',
+                gradient: 'from-amber-500 to-orange-600',
+                svg: `<svg class="w-16 h-16 text-white drop-shadow-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>`
+            },
+            {
+                id: 'hvs-rim',
+                name: 'Kertas HVS 1 Rim (A4 / F4)',
+                desc: 'Gramatur 70gr / 80gr putih bersih anti macet.',
+                price: 55000,
+                unit: '/ rim',
+                category: 'ATK & Kertas',
+                gradient: 'from-slate-600 to-slate-800',
+                svg: `<svg class="w-16 h-16 text-white drop-shadow-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 2 7l10 5 10-5-10-5z" fill="rgba(255,255,255,0.2)"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>`
+            },
+            {
+                id: 'paket-atk',
+                name: 'Map, Pulpen & Paket ATK',
+                desc: 'Kebutuhan lengkap sekolah, kampus & kantor.',
+                price: 15000,
+                unit: '/ paket',
+                category: 'ATK & Kertas',
+                gradient: 'from-violet-500 to-fuchsia-600',
+                svg: `<svg class="w-16 h-16 text-white drop-shadow-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" fill="rgba(255,255,255,0.2)"/></svg>`
+            },
+            {
+                id: 'prod-flashdisk',
+                name: 'Flashdisk 32GB USB',
+                desc: 'Penyimpanan praktis untuk tugas, skripsi, dan file cetak.',
+                price: 65000,
+                unit: '/ pcs',
+                category: 'Produk',
+                gradient: 'from-sky-500 to-blue-700',
+                svg: `<svg class="w-16 h-16 text-white drop-shadow-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="9" width="10" height="12" rx="2" fill="rgba(255,255,255,0.2)"/><path d="M9 9V4h6v5M11 6.5v.5M13 6.5v.5"/></svg>`
+            },
+            {
+                id: 'prod-binder',
+                name: 'Binder & Kertas Loose Leaf',
+                desc: 'Binder ukuran A5/B5 lengkap dengan isi 100 lembar bergaris.',
+                price: 32000,
+                unit: '/ set',
+                category: 'Produk',
+                gradient: 'from-teal-500 to-emerald-700',
+                svg: `<svg class="w-16 h-16 text-white drop-shadow-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="2" fill="rgba(255,255,255,0.2)"/><path d="M9 7h6M9 11h6M9 15h4M3 8h2M3 12h2M3 16h2"/></svg>`
+            },
+            {
+                id: 'prod-stopmap',
+                name: 'Stopmap Plastik / Kertas',
+                desc: 'Melindungi berkas lamaran kerja, sertifikat, & dokumen penting.',
+                price: 5000,
+                unit: '/ pcs',
+                category: 'Produk',
+                gradient: 'from-orange-500 to-rose-600',
+                svg: `<svg class="w-16 h-16 text-white drop-shadow-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" fill="rgba(255,255,255,0.2)"/></svg>`
+            },
+            {
+                id: 'prod-tinta',
+                name: 'Tinta Printer Botol 70ml',
+                desc: 'Tersedia warna Hitam, Cyan, Magenta, dan Yellow kualitas tajam.',
+                price: 45000,
+                unit: '/ botol',
+                category: 'Produk',
+                gradient: 'from-fuchsia-500 to-indigo-700',
+                svg: `<svg class="w-16 h-16 text-white drop-shadow-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" fill="rgba(255,255,255,0.2)"/></svg>`
+            }
+        ];
+
+        // State
+        let activeCategory = 'Semua';
+        let cart = JSON.parse(localStorage.getItem('copyplus_cart')) || [];
+        let customerId = localStorage.getItem('copyplus_customer_id') || 'CP-2026-0001';
+
+        // Format Rupiah
+        const formatRp = (num) => 'Rp ' + Number(num).toLocaleString('id-ID');
+
+        // Toast Notification
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-x-full', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-x-full', 'opacity-0');
+            }, 2600);
+        }
+
+        // Render Products
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('empty-state');
+            const query = document.getElementById('search-input').value.toLowerCase().trim();
+
+            const filtered = products.filter(p => {
+                const matchCat = activeCategory === 'Semua' || p.category === activeCategory;
+                const matchSearch = p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(p => `
+                <article class="group bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    <div onclick="openProductModal('${p.id}')" class="cursor-pointer h-40 bg-gradient-to-br ${p.gradient} flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.25),transparent_60%)]"></div>
+                        <div class="transform group-hover:scale-110 transition-transform duration-300">
+                            ${p.image ? `<img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover">` : p.svg}
+                        </div>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold bg-black/25 text-white backdrop-blur-sm">${p.category}</span>
+                        <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-lg text-[10px] font-semibold bg-black/30 text-white backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity">Lihat Detail</span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div onclick="openProductModal('${p.id}')" class="cursor-pointer">
+                            <h3 class="font-bold text-slate-900 dark:text-white text-base leading-snug group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">${p.name}</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">${p.desc}</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                            <div>
+                                <p class="text-base font-extrabold text-brand-600 dark:text-brand-400 leading-none">${formatRp(p.price)}</p>
+                                <span class="text-[11px] text-slate-400 font-medium">${p.unit}</span>
+                            </div>
+                            <button onclick="addToCart('${p.id}')" class="px-3.5 py-2 rounded-xl bg-brand-50 dark:bg-brand-900/30 hover:bg-brand-600 text-brand-700 dark:text-brand-300 hover:text-white font-bold text-xs flex items-center gap-1 transition-colors active:scale-95">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Tambah
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // Modal Detail Produk (Menampilkan Gambar & Harga)
+        function openProductModal(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+
+            const visual = document.getElementById('modal-product-visual');
+            visual.className = `h-60 bg-gradient-to-br ${p.gradient} flex items-center justify-center relative overflow-hidden`;
+            if (p.image) {
+                visual.innerHTML = `<img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover">`;
+            } else {
+                visual.innerHTML = `
+                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.28),transparent_60%)]"></div>
+                    <div class="transform scale-150">${p.svg}</div>
+                `;
+            }
+
+            document.getElementById('modal-product-category').textContent = p.category;
+            document.getElementById('modal-product-name').textContent = p.name;
+            document.getElementById('modal-product-desc').textContent = p.desc;
+            document.getElementById('modal-product-price').textContent = formatRp(p.price);
+            document.getElementById('modal-product-unit').textContent = p.unit;
+
+            const addBtn = document.getElementById('modal-add-cart-btn');
+            addBtn.onclick = () => {
+                addToCart(p.id);
+                closeProductModal();
+            };
+
+            document.getElementById('product-detail-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-detail-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function setCategory(cat) {
+            activeCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white shadow-sm transition-all';
+                } else {
+                    btn.className = 'cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-400 transition-all';
+                }
+            });
+            renderProducts();
+        }
+
+        function filterProducts() {
+            renderProducts();
+        }
+
+        // 2. Cart Management
+        function saveCart() {
+            localStorage.setItem('copyplus_cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id: product.id, name: product.name, price: product.price, qty: 1, note: '' });
+            }
+            saveCart();
+            showToast(`${product.name} ditambahkan ke keranjang`);
+        }
+
+        function updateQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            saveCart();
+        }
+
+        function removeCartItem(index) {
+            cart.splice(index, 1);
+            saveCart();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+            badge.textContent = totalQty;
+
+            const container = document.getElementById('cart-items-container');
+            const checkoutForm = document.getElementById('checkout-form');
+            const totalEl = document.getElementById('cart-total-price');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10">
+                        <div class="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-3 text-slate-400">
+                            <i data-lucide="shopping-cart" class="w-7 h-7"></i>
+                        </div>
+                        <p class="font-bold text-slate-800 dark:text-slate-200">Keranjang masih kosong</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Pilih barang dari katalog atau gunakan kalkulator harga.</p>
+                    </div>
+                `;
+                checkoutForm.classList.add('hidden');
+                totalEl.textContent = 'Rp 0';
+                lucide.createIcons();
+                return;
+            }
+
+            checkoutForm.classList.remove('hidden');
+            document.getElementById('checkout-id').value = customerId;
+
+            let totalPrice = 0;
+            container.innerHTML = cart.map((item, idx) => {
+                const subtotal = item.price * item.qty;
+                totalPrice += subtotal;
+                return `
+                    <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+                        <div class="min-w-0 flex-1">
+                            <p class="font-bold text-sm text-slate-900 dark:text-white truncate">${item.name}</p>
+                            <p class="text-xs font-semibold text-brand-600 dark:text-brand-400 mt-0.5">${formatRp(subtotal)}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="updateQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 flex items-center justify-center text-slate-700 dark:text-white font-bold hover:bg-slate-100">-</button>
+                            <span class="w-7 text-center text-xs font-bold">${item.qty}</span>
+                            <button onclick="updateQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 flex items-center justify-center text-slate-700 dark:text-white font-bold hover:bg-slate-100">+</button>
+                            <button onclick="removeCartItem(${idx})" class="ml-1 p-1.5 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/30 rounded-lg" title="Hapus">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = formatRp(totalPrice);
+            lucide.createIcons();
+        }
+
+        function openCart() {
+            updateCartUI();
+            document.getElementById('cart-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            document.getElementById('cart-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // 3. Order via WhatsApp
+        function orderViaWhatsApp() {
+            if (cart.length === 0) {
+                showToast('Keranjang masih kosong!');
+                return;
+            }
+            const name = document.getElementById('checkout-name').value.trim() || 'Pelanggan Fotocopy Pratama';
+            const delivery = document.getElementById('checkout-delivery').value;
+            const notes = document.getElementById('checkout-notes').value.trim();
+
+            let total = 0;
+            const itemLines = cart.map((item, i) => {
+                const sub = item.price * item.qty;
+                total += sub;
+                return `${i + 1}. ${item.name} (${item.qty}x) = ${formatRp(sub)}`;
+            }).join('\n');
+
+            const notesLine = notes ? `\n*Catatan:* ${notes}` : '';
+            const message = `Halo Admin Fotocopy Pratama 👋
+Saya ingin memesan layanan berikut:
+
+ID Pelanggan: ${customerId}
+Nama: ${name}
+Pengambilan: ${delivery}
+
+Daftar Pesanan:
+${itemLines}
+
+Estimasi Total: ${formatRp(total)}${notesLine}
+
+Mohon konfirmasinya ya, file akan segera saya kirimkan di chat ini. Terima kasih!`;
+
+            const url = `https://wa.me/6281776589792?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // 4. Customer ID Generator & Copy
+        function initCustomerId() {
+            if (!localStorage.getItem('copyplus_customer_id')) {
+                generateNewCustomerId(true);
+            } else {
+                document.getElementById('customer-id-display').value = customerId;
+                const checkoutIdInput = document.getElementById('checkout-id');
+                if (checkoutIdInput) checkoutIdInput.value = customerId;
+            }
+        }
+
+        function generateNewCustomerId(silent = false) {
+            const rand = Math.floor(1000 + Math.random() * 9000);
+            customerId = `CP-2026-${rand}`;
+            localStorage.setItem('copyplus_customer_id', customerId);
+            document.getElementById('customer-id-display').value = customerId;
+            const checkoutIdInput = document.getElementById('checkout-id');
+            if (checkoutIdInput) checkoutIdInput.value = customerId;
+            if (!silent) showToast(`ID Baru dibuat: ${customerId}`);
+        }
+
+        function copyTextFallback(text, successMsg) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast(successMsg))
+                    .catch(() => fallbackExecCopy(text, successMsg));
+            } else {
+                fallbackExecCopy(text, successMsg);
+            }
+        }
+
+        function fallbackExecCopy(text, successMsg) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(successMsg);
+        }
+
+        function copyCustomerId() {
+            copyTextFallback(customerId, 'ID Pelanggan berhasil disalin!');
+        }
+
+        function copyAddress() {
+            const addr = document.getElementById('store-address').innerText.trim();
+            copyTextFallback(addr, 'Alamat toko berhasil disalin!');
+        }
+
+        // 5. Kalkulator Estimasi Harga
+        function calculatePrice() {
+            const typeSelect = document.getElementById('calc-type');
+            const paperSelect = document.getElementById('calc-paper');
+            const pagesInput = document.getElementById('calc-pages');
+            const bindingSelect = document.getElementById('calc-binding');
+
+            const unitPrice = parseInt(typeSelect.value, 10);
+            const paperMult = parseFloat(paperSelect.value);
+            const pages = Math.max(1, parseInt(pagesInput.value, 10) || 1);
+            const bindingCost = parseInt(bindingSelect.value, 10);
+
+            const total = Math.round((unitPrice * paperMult * pages) + bindingCost);
+            document.getElementById('calc-result').textContent = formatRp(total);
+            const paperLabel = paperSelect.options[paperSelect.selectedIndex].text.split(' ')[0];
+            const bindingLabel = bindingSelect.options[bindingSelect.selectedIndex].text.split(' (')[0];
+            document.getElementById('calc-summary').textContent = `${pages} halaman × ${paperLabel} + ${bindingLabel}`;
+            return { total, label: `Custom Print (${pages} hal, ${paperLabel}, ${bindingLabel})` };
+        }
+
+        function addCalculatedToCart() {
+            const res = calculatePrice();
+            cart.push({
+                id: 'calc-' + Date.now(),
+                name: res.label,
+                price: res.total,
+                qty: 1
+            });
+            saveCart();
+            showToast('Estimasi cetak masuk ke keranjang!');
+        }
+
+        // 6. Store Open/Closed Realtime Status (Sesuai Jadwal: Senin-Jumat 06.00-17.30, Sabtu-Minggu Tutup)
+        const STORE_HOURS = {
+            1: { open: 6 * 60, close: 17 * 60 + 30 }, // Senin
+            2: { open: 6 * 60, close: 17 * 60 + 30 }, // Selasa
+            3: { open: 6 * 60, close: 17 * 60 + 30 }, // Rabu
+            4: { open: 6 * 60, close: 17 * 60 + 30 }, // Kamis
+            5: { open: 6 * 60, close: 17 * 60 + 30 }, // Jumat
+            6: null, // Sabtu - Tutup
+            0: null  // Minggu - Tutup
+        };
+
+        function updateStoreStatus() {
+            const now = new Date();
+            const day = now.getDay();
+            const currentMinutes = now.getHours() * 60 + now.getMinutes();
+            const schedule = STORE_HOURS[day];
+            const isOpen = Boolean(schedule && currentMinutes >= schedule.open && currentMinutes < schedule.close);
+
+            const statusText = document.getElementById('store-status-text');
+            const statusDot = document.getElementById('store-status-dot');
+            const badge = document.getElementById('store-status-badge');
+            const pill = document.getElementById('location-status-pill');
+            const detail = document.getElementById('store-status-detail');
+
+            if (isOpen) {
+                statusText.textContent = 'Buka Sekarang';
+                statusDot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse-soft';
+                badge.className = 'hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/50';
+                pill.textContent = 'Buka Sekarang';
+                pill.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400';
+                detail.textContent = 'Tutup hari ini pukul 17.30 WIB.';
+            } else {
+                statusText.textContent = 'Tutup';
+                statusDot.className = 'w-2 h-2 rounded-full bg-rose-500';
+                badge.className = 'hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400 border border-rose-200 dark:border-rose-800/50';
+                pill.textContent = 'Sedang Tutup';
+                pill.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-400';
+            }
+        }
+
+        // 7. Dark/Light Mode Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        if (localStorage.getItem('copyplus_theme') === 'dark' || (!localStorage.getItem('copyplus_theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('copyplus_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // 8. Single MP3 Music Player (Oasis - Whatever Official Instrumental.mp3)
+        function setMusicIcon(iconName) {
+            const btn = document.getElementById('music-btn');
+            if (!btn) return;
+            btn.innerHTML = `<i id="music-icon" data-lucide="${iconName}" class="w-4 h-4 fill-current ${iconName === 'play' ? 'ml-0.5' : ''}"></i>`;
+            lucide.createIcons();
+        }
+
+        function toggleMusic() {
+            const audio = document.getElementById('bg-music');
+            const disc = document.getElementById('music-disc');
+            if (!audio) return;
+
+            if (audio.paused) {
+                audio.play().then(() => {
+                    if (disc) disc.style.animationPlayState = 'running';
+                    setMusicIcon('pause');
+                }).catch(() => {
+                    showToast('File MP3 tidak ditemukan atau diblokir browser');
+                });
+            } else {
+                audio.pause();
+                if (disc) disc.style.animationPlayState = 'paused';
+                setMusicIcon('play');
+            }
+        }
+
+        // Initialize Everything on Load
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            applyNavbarLogo();
+            initCustomerId();
+            renderProducts();
+            updateCartUI();
+            calculatePrice();
+            updateStoreStatus();
+            setInterval(updateStoreStatus, 60000);
+
+            const audio = document.getElementById('bg-music');
+            if (audio) {
+                audio.addEventListener('error', () => {
+                    showToast('Gagal memuat: Oasis - Whatever Official Instrumental.mp3');
+                });
+            }
+        });
+    </script>
+</body>
 </html>
